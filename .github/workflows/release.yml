@@ -1,0 +1,35 @@
+name: release
+
+# Builds the single-file Windows program from the tagged source and attaches it.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet run --project tests/PEGlance.Tests -c Release
+      - name: Build
+        shell: pwsh
+        run: |
+          # The .NET runtime that goes into the file is the one download this needs.
+          dotnet publish src/PEGlance -c Release -r win-x64 --self-contained --source https://api.nuget.org/v3/index.json `
+            -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o out
+          if ($LASTEXITCODE) { exit 1 }
+          ./out/peglance.exe ./out/peglance.exe
+          if ($LASTEXITCODE) { exit 1 }
+          $hash = (Get-FileHash out/peglance.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  peglance.exe" | Set-Content out/peglance.exe.sha256
+      - name: Attach
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" out/peglance.exe out/peglance.exe.sha256 --clobber

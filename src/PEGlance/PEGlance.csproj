@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>peglance</AssemblyName>
+    <RootNamespace>PEGlance</RootNamespace>
+    <Description>Static check of Windows executables: hardening, signature integrity and signs of packing.</Description>
+    <DebugType>embedded</DebugType>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="PEGlance.Tests" />
+  </ItemGroup>
+</Project>

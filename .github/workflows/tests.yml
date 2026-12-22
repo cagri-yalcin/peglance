@@ -1,0 +1,54 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet run --project tests/PEGlance.Tests -c Release
+      - run: dotnet build src/PEGlance -c Release
+
+      - name: Same answers as Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/compare_with_windows.ps1 -Tool src/PEGlance/bin/Release/net8.0/peglance.dll
+
+      - name: Same answers as LIEF and pefile
+        if: runner.os == 'Linux'
+        run: |
+          pip install --quiet lief==1.0.0 pefile==2024.8.26
+          pip download --quiet --no-deps --only-binary :all: --platform win_amd64 --python-version 3.13 -d wheels pywin32==312 msvc-runtime==14.51.36231
+          for w in wheels/*.whl; do python3 -m zipfile -e "$w" "samples/$(basename "$w" .whl)"; done
+          python3 scripts/compare.py src/PEGlance/bin/Release/net8.0/peglance.dll samples "$(dirname "$(readlink -f "$(which dotnet)")")/shared"
+
+  secrets:
+    name: no secrets in history (LeakHound)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: cagri-yalcin/leakhound@v0.1.0
+        with:
+          history: "true"
