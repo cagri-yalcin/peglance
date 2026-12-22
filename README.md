@@ -64,11 +64,12 @@ by default, so they are reported separately.
 |---|---|
 | Own tests | 35, with programs written by the test itself and signed with throwaway keys |
 | Damaged files | 40,000 randomly broken files: every one gets an answer or a clear refusal, none crashes the tool |
-| [LIEF](https://lief.re) and [pefile](https://github.com/erocarrera/pefile) | 2,532 real files, same sections, entropy, imports, imphash, checksum, file hash and signature verdict |
+| [LIEF](https://lief.re) and [pefile](https://github.com/erocarrera/pefile) | over 2,800 real files, 1,274 of them signed: same sections, entropy, imports, imphash, checksum, file hash and signature verdict |
 | Windows itself | every push compares the signature verdict with `Get-AuthenticodeSignature` on a Windows machine, for installed programs and for copies with one byte changed |
 
-One bug the tests found before release: a function list that runs to the end of the
-file without a terminator was called complete.
+Two bugs these found before release: a function list that runs to the end of the file
+without a terminator was called complete, and a certificate with an impossible key
+crashed the tool, but only on Windows.
 
 You can repeat the comparisons with `scripts/compare.py` and
 `scripts/compare_with_windows.ps1`.
@@ -93,7 +94,7 @@ PEGlance bir Windows programını **çalıştırmadan** inceler: imzalandıktan 
 değiştirilmiş mi, ASLR/DEP/CFG korumaları açık mı, paketlenmiş mi, başka bir
 sürece kod yerleştirebilecek işlevleri var mı? Her bulgunun yanında nedeni ve masum
 açıklaması da yazar. C# / .NET 8, hiçbir NuGet paketi kullanmaz.
-Sonuçlar 2.532 gerçek dosyada LIEF ve pefile ile, her gönderimde de Windows'un kendi
+Sonuçlar 2.800'den fazla gerçek dosyada LIEF ve pefile ile, her gönderimde de Windows'un kendi
 imza denetimiyle karşılaştırılır. İmzalayana güvenilip güvenilmeyeceğini söylemez.
 
 ## License

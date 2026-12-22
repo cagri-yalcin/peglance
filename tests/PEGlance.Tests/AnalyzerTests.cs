@@ -215,7 +215,7 @@ internal static class ProgramTests
         File.WriteAllBytes(file, new PeBuilder { TextName = "\u001b[2J", Pdb = "a\u001b]0;x\u0007\u202e.pdb", Imports = [("k\u001b[31m.dll", ["f"])], TextCharacteristics = 0xe000_0020 }.Build());
         foreach (string[] args in new[] { new[] { "-v", file }, ["--json", file] })
         {
-            string text = Run(args).Out;
+            string text = Run(args).Out.Replace(Environment.NewLine, "\n", StringComparison.Ordinal);
             Check.True(text.All(c => c == '\n' || !char.IsControl(c)) && !text.Contains('\u202e', StringComparison.Ordinal), "no control characters");
         }
     });

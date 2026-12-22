@@ -59,7 +59,9 @@ public static class Authenticode
             // without breaking it. Up to 7 bytes of padding are normal.
             return result with { HiddenBytes = Hidden(blob.AsSpan(used)) + HiddenInFurtherEntries(table, length) };
         }
-        catch (Exception e) when (e is AsnContentException or CryptographicException or InvalidOperationException or NotSupportedException)
+        // Overflow and argument errors: what .NET on Windows throws for a certificate with an impossible key.
+        catch (Exception e) when (e is AsnContentException or CryptographicException or InvalidOperationException
+            or NotSupportedException or ArithmeticException or ArgumentException or FormatException)
         {
             return Unreadable(e.Message);
         }
