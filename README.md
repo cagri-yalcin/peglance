@@ -65,7 +65,7 @@ by default, so they are reported separately.
 | Own tests | 35, with programs written by the test itself and signed with throwaway keys |
 | Damaged files | 40,000 randomly broken files: every one gets an answer or a clear refusal, none crashes the tool |
 | [LIEF](https://lief.re) and [pefile](https://github.com/erocarrera/pefile) | over 2,800 real files, 1,274 of them signed: same sections, entropy, imports, imphash, checksum, file hash and signature verdict |
-| Windows itself | every push compares the signature verdict with `Get-AuthenticodeSignature` on a Windows machine, for installed programs and for copies with one byte changed |
+| Windows itself | every push compares the signature verdict with `Get-AuthenticodeSignature` on a Windows machine, for installed programs and for copies with one byte changed; the first run had no difference in 589 and 55 files |
 
 Two bugs these found before release: a function list that runs to the end of the file
 without a terminator was called complete, and a certificate with an impossible key
