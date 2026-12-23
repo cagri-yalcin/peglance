@@ -55,7 +55,7 @@ internal static class AnalyzerTests
         Check.Equal("early-code", Codes(new PeBuilder { TlsCallback = true }));
         Check.Equal("checksum", Codes(new PeBuilder().Patch(PeBuilder.Optional + 64, 1)));
         Check.Equal("build-path", Codes(new PeBuilder { Pdb = @"C:\Users\example\project\a.pdb" }));
-        Check.Equal("", Codes(new PeBuilder { Pdb = @"D:\a\proje\a.pdb" }), "a build server path names nobody");
+        Check.Equal("", Codes(new PeBuilder { Pdb = @"D:\a\project\a.pdb" }), "a build server path names nobody");
     }
 
     public static void Right_checksum_is_silent()
