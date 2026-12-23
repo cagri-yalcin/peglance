@@ -4,7 +4,7 @@ namespace PEGlance.Tests;
 
 internal static class SignatureTests
 {
-    private static readonly X509Certificate2 Key = Signer.Certificate("Ornek Yazilim");
+    private static readonly X509Certificate2 Key = Signer.Certificate("Example Software");
     private static readonly byte[] Program = new PeBuilder().Build();
 
     private static Analysis Look(byte[] data) => Analyzer.Analyze("test.exe", data);
@@ -21,7 +21,7 @@ internal static class SignatureTests
     {
         var a = Look(Signer.Sign(Program, Key));
         Check.Equal(SignatureState.Intact, a.Signature.State);
-        Check.Equal("Ornek Yazilim", a.Signature.Signer);
+        Check.Equal("Example Software", a.Signature.Signer);
         Check.Equal(0, a.Findings.Count, "findings");
         Check.Equal(0L, a.Image.OverlaySize, "the signature is not extra data");
     }
